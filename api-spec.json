@@ -1,0 +1,78 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Badge Service API",
+    "description": "API for generating Heroku badges with custom names",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://myagentaction-ben.herokuapp.com",
+      "description": "Heroku deployment"
+    }
+  ],
+  "paths": {
+    "/process": {
+      "post": {
+        "summary": "Generate a badge",
+        "description": "Generates a Heroku badge with the provided name",
+        "operationId": "generateBadge",
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name to be placed on the badge",
+                    "example": "Astro"
+                  }
+                },
+                "required": ["name"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Badge generated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "HTML fragment containing the generated badge"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request - name field is required"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}
