@@ -1,1 +1,1 @@
-web: python app.py
+web: heroku-applink-service-mesh python app.py

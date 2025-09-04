@@ -177,6 +177,11 @@ if __name__ == '__main__':
     """
     Entry point for the application. Starts the Flask server and runs the application.
     """
-    # Use the PORT environment variable if present, otherwise default to 5000
-    port = int(os.environ.get('PORT', 5000))
+    # When using service mesh, app should run on port 3000, otherwise use PORT env var
+    if 'HEROKU_APPLINK_TOKEN' in os.environ:
+        # Running with AppLink service mesh - use port 3000
+        port = 3000
+    else:
+        # Running without service mesh - use PORT env var
+        port = int(os.environ.get('PORT', 5000))
     app.run(debug=True, host='0.0.0.0', port=port)
