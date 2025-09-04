@@ -32,7 +32,7 @@ Deploying to Heroku and Connecting to Salesforce
 
 You can deploy this application to your Heroku account using the button below or manually via the CLI.
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/heroku-examples/heroku-agentforce-tutorial-python)
 
 To proceed with a CLI deployment, install the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) and log in with your Heroku account (or [sign up](https://signup.heroku.com/)). Then, execute the following CLI commands:
 
@@ -130,6 +130,34 @@ If you continue to experience issues:
 2. Verify your Salesforce org has Agentforce enabled
 3. Ensure all config variables are set: `heroku config`
 4. Check connection status: `heroku salesforce:publications`
+
+### Important: Heroku AppLink CLI Configuration
+
+To use Heroku AppLink features with the CLI, you need to install the AppLink plugin:
+
+```bash
+heroku plugins:install @heroku-cli/plugin-applink
+```
+
+This plugin provides the necessary commands for working with AppLink add-ons and Salesforce connections.
+
+**Alternative: Environment Variable Workaround**
+
+If you encounter errors referencing the old add-on name `heroku-integration`, you can also set the following environment variable:
+
+```bash
+export HEROKU_INTEGRATION_ADDON=heroku-applink
+```
+
+**For permanent setup, add this to your shell profile:**
+- **macOS/Linux**: Add `export HEROKU_INTEGRATION_ADDON=heroku-applink` to your `~/.zshrc` or `~/.bashrc`
+- **Windows**: Set the environment variable in your system settings
+
+After installing the plugin or setting the environment variable, you can successfully run:
+```bash
+heroku addons:create heroku-applink -a your-app-name
+heroku salesforce:connect your-org -a your-app-name
+```
 
 Running and Testing Locally
 ---------------------------
